@@ -6,6 +6,7 @@ jest.mock('stripe', () => {
   return jest.fn(() => ({
     paymentIntents: {
       create: jest.fn().mockResolvedValue({ client_secret: 'pi_test_mock_secret' }),
+      retrieve: jest.fn().mockResolvedValue({ status: 'succeeded' }),
     },
   }))
 })
@@ -14,8 +15,6 @@ const request = require('supertest')
 const mongoose = require('mongoose')
 const { MongoMemoryServer } = require('mongodb-memory-server')
 const app = require('../index')
-const Product = require('../models/Product')
-
 let mongod, userToken
 
 beforeAll(async () => {
