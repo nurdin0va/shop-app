@@ -1,5 +1,35 @@
-// Stub — will be replaced in Task 2
+// server/index.js
+require('dotenv').config()
 const express = require('express')
+const cors = require('cors')
+const helmet = require('helmet')
+const morgan = require('morgan')
+const connectDB = require('./config/db')
+const errorHandler = require('./middleware/errorHandler')
+
 const app = express()
+
+if (process.env.NODE_ENV !== 'test') {
+  connectDB()
+}
+
+app.use(helmet())
+app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }))
+app.use(express.json())
+app.use(morgan('dev'))
+
 app.get('/api/health', (req, res) => res.json({ ok: true }))
+
+app.use('/api/auth', require('./routes/auth.routes'))
+app.use('/api/products', require('./routes/product.routes'))
+app.use('/api/orders', require('./routes/order.routes'))
+app.use('/api/users', require('./routes/user.routes'))
+
+app.use(errorHandler)
+
+const PORT = process.env.PORT || 5000
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
+}
+
 module.exports = app
