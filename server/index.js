@@ -12,9 +12,6 @@ const errorHandler = require('./middleware/errorHandler')
 
 const app = express()
 
-const passport = require('./config/passport')
-app.use(passport.initialize())
-
 if (process.env.NODE_ENV !== 'test') {
   connectDB()
 }
@@ -25,6 +22,9 @@ app.use(express.json())
 if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'))
 }
+
+const passport = require('./config/passport')
+app.use(passport.initialize())
 
 app.get('/api/health', (req, res) => res.json({ ok: true }))
 
