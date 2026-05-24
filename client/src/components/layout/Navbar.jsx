@@ -22,7 +22,7 @@ export default function Navbar() {
             Cart
             {items.length > 0 && (
               <span className="absolute -top-2 -right-3 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                {items.length}
+                {items.reduce((sum, i) => sum + i.qty, 0)}
               </span>
             )}
           </Link>

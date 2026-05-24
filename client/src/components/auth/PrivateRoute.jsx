@@ -3,5 +3,6 @@ import { useAuthStore } from '../../store/authStore'
 
 export default function PrivateRoute({ children }) {
   const token = useAuthStore(s => s.token)
-  return token ? children : <Navigate to="/login" replace />
+  const user = useAuthStore(s => s.user)
+  return (token && user) ? children : <Navigate to="/login" replace />
 }
