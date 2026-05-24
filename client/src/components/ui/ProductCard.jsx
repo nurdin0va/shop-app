@@ -20,9 +20,10 @@ export default function ProductCard({ product }) {
           <h3 className="font-semibold text-gray-900 hover:underline line-clamp-1">{product.title}</h3>
         </Link>
         <div className="flex items-center justify-between mt-3">
-          <span className="text-lg font-bold">${product.price.toFixed(2)}</span>
+          <span className="text-lg font-bold">${product.price != null ? Number(product.price).toFixed(2) : 'N/A'}</span>
           <button
             onClick={() => addItem(product)}
+            aria-label={`Add ${product.title} to cart`}
             className="bg-black text-white text-xs px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
           >
             Add to cart

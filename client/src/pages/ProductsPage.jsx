@@ -27,6 +27,7 @@ export default function ProductsPage() {
         <input
           type="text"
           placeholder="Search products..."
+          aria-label="Search products"
           value={search}
           onChange={e => { setSearch(e.target.value); setPage(1) }}
           className="border border-gray-200 rounded-lg px-4 py-2 text-sm flex-1 min-w-48 focus:outline-none focus:ring-2 focus:ring-black"
