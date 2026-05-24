@@ -1,5 +1,8 @@
 // server/index.js
 require('dotenv').config()
+if (!process.env.JWT_SECRET && process.env.NODE_ENV !== 'test') {
+  throw new Error('JWT_SECRET environment variable is not set')
+}
 const express = require('express')
 const cors = require('cors')
 const helmet = require('helmet')
