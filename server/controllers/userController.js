@@ -18,7 +18,7 @@ const updateProfile = async (req, res, next) => {
     if (avatar) update.avatar = avatar
     const user = await User.findByIdAndUpdate(
       req.user._id,
-      update,
+      { $set: update },
       { new: true, runValidators: true }
     ).select('-password')
     res.json(user)
