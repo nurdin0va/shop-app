@@ -12,6 +12,9 @@ const errorHandler = require('./middleware/errorHandler')
 
 const app = express()
 
+const passport = require('./config/passport')
+app.use(passport.initialize())
+
 if (process.env.NODE_ENV !== 'test') {
   connectDB()
 }
