@@ -16,7 +16,7 @@ export const useCartStore = create(persist(
     removeItem: (id) => set({ items: get().items.filter(i => i._id !== id) }),
     updateQty: (id, qty) => {
       if (qty < 1) {
-        get().removeItem(id)
+        set({ items: get().items.filter(i => i._id !== id) })
         return
       }
       set({ items: get().items.map(i => i._id === id ? { ...i, qty } : i) })
