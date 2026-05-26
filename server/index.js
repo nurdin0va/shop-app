@@ -35,6 +35,16 @@ app.use('/api/users', require('./routes/user.routes'))
 
 app.use(errorHandler)
 
+if (process.env.NODE_ENV === 'production') {
+  const path = require('path')
+  app.use(express.static(path.join(__dirname, '../client/dist')))
+  app.get('*', (req, res) => {
+    if (!req.path.startsWith('/api')) {
+      res.sendFile(path.join(__dirname, '../client/dist/index.html'))
+    }
+  })
+}
+
 const PORT = process.env.PORT || 5000
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
