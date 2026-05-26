@@ -1,5 +1,5 @@
 process.env.JWT_SECRET = 'testsecret'
-process.env.STRIPE_SECRET_KEY = 'sk_test_4eC39HqLyjWDarjtT1zdp7dc'
+process.env.STRIPE_SECRET_KEY = 'sk_test_mock_key_for_testing'
 
 // Mock stripe so tests don't make real API calls
 jest.mock('stripe', () => {
